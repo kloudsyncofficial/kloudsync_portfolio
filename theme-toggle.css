@@ -1,0 +1,394 @@
+/* Theme Toggle in Navbar */
+.theme-toggle-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.theme-settings-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    transition: all 0.3s ease;
+}
+
+.theme-settings-btn:hover {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    transform: scale(1.1);
+}
+
+.theme-options {
+    position: absolute;
+    top: 50px;
+    right: 0;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    padding: 8px;
+    display: none;
+    gap: 8px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    z-index: 10000;
+}
+
+.theme-options.show {
+    display: flex;
+}
+
+.theme-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    transition: all 0.3s ease;
+}
+
+.theme-btn:hover {
+    transform: scale(1.1);
+}
+
+.theme-btn.active {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+}
+
+/* Normal Theme (Default - Original Dark Theme) */
+body.normal-theme {
+    /* Uses default styles from styles.css */
+}
+
+/* Light Theme - Pure White */
+body.light-theme {
+    background: #ffffff;
+    color: #1a1a1a;
+}
+
+body.light-theme .navbar {
+    background: rgba(255, 255, 255, 0.98);
+    border-bottom: 1px solid #e2e8f0;
+}
+
+body.light-theme .logo,
+body.light-theme .hero-subtitle,
+body.light-theme h1, body.light-theme h2, body.light-theme h3, body.light-theme h4 {
+    color: #1a1a1a;
+}
+
+body.light-theme .hero-title {
+    background: linear-gradient(135deg, #667eea, #764ba2, #f093fb);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+body.light-theme .section-title,
+body.light-theme .stat-number,
+body.light-theme .step-number {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+body.light-theme .nav-links a {
+    color: #1a1a1a;
+}
+
+body.light-theme .nav-links a:hover,
+body.light-theme .footer-col a:hover {
+    color: #667eea;
+}
+
+body.light-theme .hero-description,
+body.light-theme .section-intro,
+body.light-theme .stat-label,
+body.light-theme .contact-item p,
+body.light-theme .footer-tagline,
+body.light-theme .footer-col a,
+body.light-theme .service-card li,
+body.light-theme .feature-card p,
+body.light-theme .process-step p,
+body.light-theme .glass-card p,
+body.light-theme .leader-bio,
+body.light-theme .engagement-features p,
+body.light-theme p {
+    color: #1a1a1a;
+}
+
+body.light-theme .hero-bg {
+    background: radial-gradient(circle at 20% 50%, rgba(102, 126, 234, 0.05), transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(118, 75, 162, 0.05), transparent 50%);
+}
+
+body.light-theme .glass-card,
+body.light-theme .service-card,
+body.light-theme .feature-card,
+body.light-theme .engagement-card,
+body.light-theme .stat-card,
+body.light-theme .leader-card,
+body.light-theme .industry-card,
+body.light-theme .process-step,
+body.light-theme .tech-logo,
+body.light-theme .contact-item,
+body.light-theme .contact-form {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+body.light-theme .glass-card:hover,
+body.light-theme .service-card:hover,
+body.light-theme .feature-card:hover,
+body.light-theme .engagement-card:hover,
+body.light-theme .stat-card:hover,
+body.light-theme .leader-card:hover,
+body.light-theme .industry-card:hover,
+body.light-theme .process-step:hover,
+body.light-theme .tech-logo:hover {
+    box-shadow: 0 8px 24px rgba(102, 126, 234, 0.15);
+    border-color: #667eea;
+}
+
+body.light-theme .footer {
+    background: #f8f9fa;
+    border-top: 1px solid #e2e8f0;
+}
+
+body.light-theme .about,
+body.light-theme .leadership,
+body.light-theme .why-choose,
+body.light-theme .engagement,
+body.light-theme .tech-stack {
+    background: #f8f9fa;
+}
+
+body.light-theme .services,
+body.light-theme .industries,
+body.light-theme .process,
+body.light-theme .contact {
+    background: #ffffff;
+}
+
+body.light-theme input,
+body.light-theme textarea {
+    background: #f8f9fa;
+    border: 1px solid #e2e8f0;
+    color: #1a1a1a;
+}
+
+body.light-theme input:focus,
+body.light-theme textarea:focus {
+    background: #ffffff;
+    border-color: #667eea;
+}
+
+body.light-theme input::placeholder,
+body.light-theme textarea::placeholder {
+    color: #a0aec0;
+}
+
+body.light-theme .btn-secondary {
+    background: #ffffff;
+    border: 2px solid #e2e8f0;
+    color: #1a1a1a;
+}
+
+body.light-theme .btn-secondary:hover {
+    background: #f8f9fa;
+    border-color: #667eea;
+}
+
+body.light-theme .theme-settings-btn {
+    background: rgba(0, 0, 0, 0.05);
+}
+
+body.light-theme .theme-options {
+    background: rgba(255, 255, 255, 0.98);
+    border: 1px solid #e2e8f0;
+}
+
+body.light-theme .float-icon {
+    opacity: 0.1;
+}
+
+body.light-theme ::-webkit-scrollbar-track {
+    background: #f8f9fa;
+}
+
+body.light-theme ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #667eea, #764ba2);
+}
+
+/* Dark Theme - Pure Black */
+body.dark-theme {
+    background: #000000;
+    color: #ffffff;
+}
+
+body.dark-theme .navbar {
+    background: rgba(0, 0, 0, 0.95);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+body.dark-theme .logo,
+body.dark-theme .hero-subtitle,
+body.dark-theme h1, body.dark-theme h2, body.dark-theme h3, body.dark-theme h4 {
+    color: #ffffff;
+}
+
+body.dark-theme .nav-links a {
+    color: #a0aec0;
+}
+
+body.dark-theme .nav-links a:hover,
+body.dark-theme .footer-col a:hover {
+    color: #667eea;
+}
+
+body.dark-theme .hero-description,
+body.dark-theme .section-intro,
+body.dark-theme .stat-label,
+body.dark-theme .contact-item p,
+body.dark-theme .footer-tagline,
+body.dark-theme .footer-col a,
+body.dark-theme .service-card li,
+body.dark-theme .feature-card p,
+body.dark-theme .process-step p,
+body.dark-theme .glass-card p,
+body.dark-theme .leader-bio,
+body.dark-theme .engagement-features p,
+body.dark-theme p {
+    color: #a0aec0;
+}
+
+body.dark-theme .hero-bg {
+    background: radial-gradient(circle at 20% 50%, rgba(102, 126, 234, 0.1), transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(118, 75, 162, 0.1), transparent 50%);
+}
+
+body.dark-theme .glass-card,
+body.dark-theme .service-card,
+body.dark-theme .feature-card,
+body.dark-theme .engagement-card,
+body.dark-theme .stat-card,
+body.dark-theme .leader-card,
+body.dark-theme .industry-card,
+body.dark-theme .process-step,
+body.dark-theme .tech-logo,
+body.dark-theme .contact-item,
+body.dark-theme .contact-form {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+body.dark-theme .glass-card:hover,
+body.dark-theme .service-card:hover,
+body.dark-theme .feature-card:hover,
+body.dark-theme .engagement-card:hover,
+body.dark-theme .stat-card:hover,
+body.dark-theme .leader-card:hover,
+body.dark-theme .industry-card:hover,
+body.dark-theme .process-step:hover,
+body.dark-theme .tech-logo:hover {
+    box-shadow: 0 10px 40px rgba(102, 126, 234, 0.3);
+    border-color: #667eea;
+}
+
+body.dark-theme .footer {
+    background: #000000;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+body.dark-theme .about,
+body.dark-theme .leadership,
+body.dark-theme .why-choose,
+body.dark-theme .engagement,
+body.dark-theme .tech-stack {
+    background: #0a0a0a;
+}
+
+body.dark-theme .services,
+body.dark-theme .industries,
+body.dark-theme .process,
+body.dark-theme .contact {
+    background: #000000;
+}
+
+body.dark-theme input,
+body.dark-theme textarea {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+}
+
+body.dark-theme input:focus,
+body.dark-theme textarea:focus {
+    border-color: #667eea;
+}
+
+body.dark-theme input::placeholder,
+body.dark-theme textarea::placeholder {
+    color: #718096;
+}
+
+body.dark-theme .btn-secondary {
+    background: rgba(255, 255, 255, 0.05);
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+}
+
+body.dark-theme .btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+body.dark-theme ::-webkit-scrollbar-track {
+    background: #000000;
+}
+
+body.dark-theme ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #667eea, #764ba2);
+}
+
+/* Smooth Transitions */
+body,
+.navbar,
+.glass-card,
+.service-card,
+.feature-card,
+.engagement-card,
+.stat-card,
+.leader-card,
+.industry-card,
+.process-step,
+.tech-logo,
+.contact-item,
+.contact-form,
+.footer,
+input,
+textarea,
+.btn-secondary,
+.hero-bg,
+h1, h2, h3, h4, p, a {
+    transition: all 0.3s ease;
+}
+
+@media (max-width: 768px) {
+    .theme-toggle-wrapper {
+        margin-left: auto;
+    }
+}
